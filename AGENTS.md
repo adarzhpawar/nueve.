@@ -273,6 +273,16 @@ progress_tracker.md
 
 # Agent Workflow
 
+## First Run Initialization
+
+If you have just cloned this repository or are starting a fresh environment, perform these steps before any coding:
+
+1. **Environment**: Copy `.env.example` to `.env.local` and configure it.
+2. **Setup**: Run `npm run setup` to install dependencies, push the database schema, and seed the database.
+3. **Verify**: Run `npm run dev` to ensure the server starts correctly.
+
+---
+
 ## Before Coding
 
 ### Step 1
