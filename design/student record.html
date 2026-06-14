@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Records - Nueve University</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-container": "#65625c",
+                        "on-background": "#1b1b1b",
+                        "inverse-primary": "#c6c6c6",
+                        "secondary": "#605e58",
+                        "secondary-fixed": "#e6e2da",
+                        "primary-container": "#1b1b1b",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#484741",
+                        "tertiary-fixed": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#4c4546",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "secondary-fixed-dim": "#cac6be",
+                        "on-tertiary-container": "#848484",
+                        "surface-tint": "#5e5e5e",
+                        "inverse-surface": "#303030",
+                        "tertiary": "#000000",
+                        "secondary-container": "#e3dfd7",
+                        "outline": "#7e7576",
+                        "on-primary-container": "#848484",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1b1b1b",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-low": "#f3f3f3",
+                        "surface": "#f9f9f9",
+                        "on-error-container": "#93000a",
+                        "background": "#F3F0E9",
+                        "surface-container": "#eeeeee",
+                        "primary": "#000000",
+                        "outline-variant": "#D8D4CC",
+                        "surface-dim": "#dadada",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "on-secondary-fixed": "#1d1c17",
+                        "error-container": "#ffdad6",
+                        "panel-bg": "#FAF8F4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "accent-serif": ["EB Garamond", "serif"],
+                        "label-caps": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["80px", { "lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "accent-serif": ["32px", { "lineHeight": "1.2", "fontWeight": "400", "fontStyle": "italic" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F3F0E9; color: #1b1b1b; }
+        .border-brand { border-color: #D8D4CC; }
+        .bg-panel { background-color: #FAF8F4; }
+        
+        /* Custom Input Styling */
+        .input-underline {
+            border: none;
+            border-bottom: 1px solid #D8D4CC;
+            background: transparent;
+            padding: 8px 0;
+            border-radius: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+        .input-underline:focus {
+            outline: none;
+            box-shadow: none;
+            border-bottom-color: #000;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-sm text-body-sm">
+<!-- Top NavBar (Shared Component) -->
+<nav class="docked full-width top-0 border-b border-brand bg-background dark:bg-background z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-8 max-w-container-max mx-auto">
+<div class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary dark:text-on-background">nueve.</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-secondary dark:text-on-secondary-variant hover:text-primary dark:hover:text-on-background transition-colors duration-300 font-body-lg text-body-lg cursor-pointer" href="#">Dashboard</a>
+<a class="text-secondary dark:text-on-secondary-variant hover:text-primary dark:hover:text-on-background transition-colors duration-300 font-body-lg text-body-lg cursor-pointer" href="#">Profile</a>
+<a class="text-primary dark:text-on-background border-b border-primary dark:border-on-background pb-1 font-body-lg text-body-lg cursor-pointer" href="#">Registration</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-body-lg text-body-lg text-primary dark:text-on-background hover:opacity-70 transition-all cursor-pointer">Logout</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap flex flex-col lg:flex-row gap-gutter">
+<!-- Left Area (8 cols): Header + Controls + List -->
+<div class="w-full lg:w-8/12 flex flex-col gap-16">
+<!-- Page Header -->
+<header class="flex flex-col gap-4">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg">Student Records</h1>
+<p class="font-accent-serif text-accent-serif text-secondary">Manage semester registrations and attendance records</p>
+</header>
+<!-- Top Controls -->
+<section class="flex flex-col sm:flex-row gap-6 items-end">
+<div class="flex-grow flex flex-col gap-2 w-full">
+<label class="font-label-caps text-label-caps text-secondary uppercase">Search</label>
+<div class="relative flex items-center bg-panel border border-brand px-4 py-3">
+<span class="material-symbols-outlined text-secondary mr-2" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-primary w-full placeholder-secondary font-body-sm" placeholder="Name, ID, or Email" type="text"/>
+</div>
+</div>
+<div class="flex-shrink-0 flex gap-4 w-full sm:w-auto">
+<div class="flex flex-col gap-2 w-full sm:w-40">
+<label class="font-label-caps text-label-caps text-secondary uppercase">Filter Status</label>
+<select class="bg-panel border border-brand px-4 py-3 text-primary font-body-sm w-full appearance-none focus:ring-0 focus:border-primary">
+<option>All Statuses</option>
+<option>Good Standing</option>
+<option>Warning</option>
+<option>Low Attendance</option>
+</select>
+</div>
+<div class="flex flex-col gap-2 w-full sm:w-40">
+<label class="font-label-caps text-label-caps text-secondary uppercase">Sort By</label>
+<select class="bg-panel border border-brand px-4 py-3 text-primary font-body-sm w-full appearance-none focus:ring-0 focus:border-primary">
+<option>Name (A-Z)</option>
+<option>Attendance (Low-High)</option>
+<option>Recent Registration</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Student List -->
+<section class="flex flex-col border-t border-brand">
+<!-- Table Header (Hidden on small mobile) -->
+<div class="hidden sm:grid grid-cols-12 gap-4 py-4 border-b border-brand font-label-caps text-label-caps text-secondary uppercase">
+<div class="col-span-4">Student</div>
+<div class="col-span-3">Contact</div>
+<div class="col-span-2 text-right">Attendance</div>
+<div class="col-span-2">Status</div>
+<div class="col-span-1 text-right">Action</div>
+</div>
+<!-- Row Items -->
+<!-- Item 1 -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-4 py-6 border-b border-brand items-center bg-panel transition-colors hover:bg-white cursor-pointer group">
+<div class="col-span-1 sm:col-span-4 flex flex-col gap-1 px-4 sm:px-0">
+<span class="font-headline-md text-body-lg text-primary">Eleanor Vance</span>
+<span class="text-secondary font-label-caps text-[10px]">ID: 0492-881A</span>
+</div>
+<div class="col-span-1 sm:col-span-3 flex flex-col gap-1 px-4 sm:px-0">
+<span class="text-primary truncate">e.vance@nueve.edu</span>
+<span class="text-secondary text-[12px]">+1 (555) 019-2834</span>
+</div>
+<div class="col-span-1 sm:col-span-2 sm:text-right px-4 sm:px-0">
+<span class="font-accent-serif text-[24px]">96%</span>
+</div>
+<div class="col-span-1 sm:col-span-2 px-4 sm:px-0">
+<span class="inline-block px-2 py-1 border border-brand font-label-caps text-[10px] uppercase tracking-widest text-primary">Good</span>
+</div>
+<div class="col-span-1 sm:col-span-1 sm:text-right px-4 sm:px-0">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-4 py-6 border-b border-brand items-center bg-panel transition-colors hover:bg-white cursor-pointer group">
+<div class="col-span-1 sm:col-span-4 flex flex-col gap-1 px-4 sm:px-0">
+<span class="font-headline-md text-body-lg text-primary">Theodore Montague</span>
+<span class="text-secondary font-label-caps text-[10px]">ID: 0492-712B</span>
+</div>
+<div class="col-span-1 sm:col-span-3 flex flex-col gap-1 px-4 sm:px-0">
+<span class="text-primary truncate">t.montague@nueve.edu</span>
+<span class="text-secondary text-[12px]">+1 (555) 018-9921</span>
+</div>
+<div class="col-span-1 sm:col-span-2 sm:text-right px-4 sm:px-0">
+<span class="font-accent-serif text-[24px] text-[#8b0000]">72%</span>
+</div>
+<div class="col-span-1 sm:col-span-2 px-4 sm:px-0">
+<span class="inline-block px-2 py-1 border border-brand font-label-caps text-[10px] uppercase tracking-widest text-[#8b0000]">Warning</span>
+</div>
+<div class="col-span-1 sm:col-span-1 sm:text-right px-4 sm:px-0">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-4 py-6 border-b border-brand items-center bg-panel transition-colors hover:bg-white cursor-pointer group">
+<div class="col-span-1 sm:col-span-4 flex flex-col gap-1 px-4 sm:px-0">
+<span class="font-headline-md text-body-lg text-primary">Sylvia Plath</span>
+<span class="text-secondary font-label-caps text-[10px]">ID: 0492-334C</span>
+</div>
+<div class="col-span-1 sm:col-span-3 flex flex-col gap-1 px-4 sm:px-0">
+<span class="text-primary truncate">s.plath@nueve.edu</span>
+<span class="text-secondary text-[12px]">+1 (555) 012-4458</span>
+</div>
+<div class="col-span-1 sm:col-span-2 sm:text-right px-4 sm:px-0">
+<span class="font-accent-serif text-[24px]">100%</span>
+</div>
+<div class="col-span-1 sm:col-span-2 px-4 sm:px-0">
+<span class="inline-block px-2 py-1 border border-brand font-label-caps text-[10px] uppercase tracking-widest text-primary">Good</span>
+</div>
+<div class="col-span-1 sm:col-span-1 sm:text-right px-4 sm:px-0">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_horiz</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Area (4 cols): Side Detail Panel Mockup -->
+<aside class="w-full lg:w-4/12">
+<div class="sticky top-32 flex flex-col border border-brand bg-panel p-8 gap-8">
+<!-- Panel Header -->
+<div class="flex justify-between items-start border-b border-brand pb-6">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-md text-headline-md text-primary">Eleanor Vance</h2>
+<span class="font-label-caps text-label-caps text-secondary uppercase">ID: 0492-881A</span>
+</div>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+</div>
+<!-- Personal Info -->
+<div class="flex flex-col gap-4">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Personal Information</h3>
+<div class="flex flex-col gap-2 text-primary font-body-sm">
+<div class="flex justify-between border-b border-brand border-opacity-50 pb-2">
+<span class="text-secondary">Email</span>
+<span>e.vance@nueve.edu</span>
+</div>
+<div class="flex justify-between border-b border-brand border-opacity-50 pb-2">
+<span class="text-secondary">Phone</span>
+<span>+1 (555) 019-2834</span>
+</div>
+<div class="flex justify-between border-b border-brand border-opacity-50 pb-2">
+<span class="text-secondary">DOB</span>
+<span>14 Oct 2001</span>
+</div>
+</div>
+</div>
+<!-- Registration Info -->
+<div class="flex flex-col gap-4">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Registration Status</h3>
+<div class="flex flex-col gap-2 text-primary font-body-sm">
+<div class="flex justify-between border-b border-brand border-opacity-50 pb-2">
+<span class="text-secondary">Program</span>
+<span class="text-right">MFA Creative Writing</span>
+</div>
+<div class="flex justify-between border-b border-brand border-opacity-50 pb-2">
+<span class="text-secondary">Semester</span>
+<span>Fall 2024</span>
+</div>
+<div class="flex justify-between border-b border-brand border-opacity-50 pb-2">
+<span class="text-secondary">Credits</span>
+<span>12</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-3 pt-4 border-t border-brand">
+<button class="w-full bg-primary text-on-primary font-body-sm font-bold py-3 hover:bg-opacity-90 transition-opacity">Edit Record</button>
+<button class="w-full border border-primary text-primary font-body-sm font-bold py-3 hover:bg-primary hover:text-on-primary transition-colors">Export Transcript</button>
+<button class="w-full text-secondary hover:text-primary font-label-caps text-label-caps uppercase tracking-widest mt-4">Delete Student</button>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="full-width bottom-0 border-t border-brand bg-background dark:bg-background mt-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-gutter max-w-container-max mx-auto gap-6">
+<div class="font-display-lg text-headline-md text-primary tracking-tighter">nueve.</div>
+<div class="font-label-caps text-label-caps text-secondary text-center md:text-left">© 2024 Nueve University Academic Registry</div>
+<div class="flex gap-6">
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-variant hover:text-primary dark:hover:text-on-background underline transition-opacity duration-200" href="#">Privacy Policy</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-variant hover:text-primary dark:hover:text-on-background underline transition-opacity duration-200" href="#">Terms of Service</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-variant hover:text-primary dark:hover:text-on-background underline transition-opacity duration-200" href="#">Accessibility</a>
+<a class="font-label-caps text-label-caps text-secondary dark:text-on-secondary-variant hover:text-primary dark:hover:text-on-background underline transition-opacity duration-200" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>
